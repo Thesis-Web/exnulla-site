@@ -74,11 +74,12 @@ export const FEATURED = {
 
 export const PROJECT_CARDS: ProjectCard[] = [
   {
-    title: 'Cortex: persistent context for AI work',
+    title: 'Space Server: 50 kW orbital compute trade study',
     outcome:
-      'An experimental memory system carrying project scope, time, evidence, and focused handoffs across LLM sessions. Watch the product film and read the research summary.',
-    href: '/lab/cortex',
-    tags: ['context-architecture', 'provenance', 'research'],
+      'Constraints-first architecture work on orbital AI infrastructure: power budget, GPU packing, radiator physics, launch packaging, and the discipline to separate speculation from locked assumptions.',
+    href: '/projects/space-server',
+    tags: ['thermal', 'systems', 'architecture', 'compute'],
+    repo: 'https://github.com/Thesis-Web/space-server-heat-dissipation',
   },
   {
     title: 'Neuron: experimental symbolic computing',
@@ -86,6 +87,26 @@ export const PROJECT_CARDS: ProjectCard[] = [
       'A native computing engine exploring definitions, relationships, and inspectable execution. Watch the product film and read the research summary.',
     href: '/lab/neuron',
     tags: ['c', 'systems-architecture', 'visualization', 'research'],
+  },
+  {
+    title: 'Cortex: persistent context for AI work',
+    outcome:
+      'An experimental memory system carrying project scope, time, evidence, and focused handoffs across LLM sessions. Watch the product film and read the research summary.',
+    href: '/lab/cortex',
+    tags: ['context-architecture', 'provenance', 'research'],
+  },
+  {
+    title: 'Arch Spec Stack: every build decision, traced to your words',
+    outcome:
+      'Four files (prose, outline, blueprint, engineering spec) where every line pins back to the words it came from, so an AI builder’s drift and invented rules show up before the build does. Beta by request.',
+    href: '/projects/arch-spec-stack',
+    tags: ['spec-driven', 'provenance', 'ai-builders', 'beta'],
+  },
+  {
+    title: 'Pulse: live market signal intelligence',
+    outcome: 'The demo is being built.',
+    href: '/lab/pulse',
+    tags: ['being-built'],
   },
   {
     title: 'ExNulla Site: static-first proof-of-work portfolio',
@@ -104,14 +125,6 @@ export const PROJECT_CARDS: ProjectCard[] = [
     repo: 'https://github.com/Thesis-Web/exnulla-stream-ops',
   },
   {
-    title: 'Space Server: 50 kW orbital compute trade study',
-    outcome:
-      'Constraints-first architecture work on orbital AI infrastructure: power budget, GPU packing, radiator physics, launch packaging, and the discipline to separate speculation from locked assumptions.',
-    href: '/projects/space-server',
-    tags: ['thermal', 'systems', 'architecture', 'compute'],
-    repo: 'https://github.com/Thesis-Web/space-server-heat-dissipation',
-  },
-  {
     title: 'Nexus: policy-aware action router + authority governance layer',
     outcome:
       'A private-runtime authorization gateway for AI agents: identity and vault-backed credential handling, a governed lexicon/compile layer, an MCP adapter, and a 10-scenario policy test suite covering approval workflows, delegation limits, replay-attack detection, and default-deny access control.',
@@ -119,20 +132,17 @@ export const PROJECT_CARDS: ProjectCard[] = [
     tags: ['policy-engine', 'iam', 'rbac', 'mcp', 'agent-governance'],
     repo: 'https://github.com/Thesis-Web/nexus',
   },
-  {
-    title: 'Arch Spec Stack: every build decision, traced to your words',
-    outcome:
-      'Four files (prose, outline, blueprint, engineering spec) where every line pins back to the words it came from, so an AI builder’s drift and invented rules show up before the build does. Beta by request.',
-    href: '/projects/arch-spec-stack',
-    tags: ['spec-driven', 'provenance', 'ai-builders', 'beta'],
-  },
-  {
-    title: 'Pulse: live market signal intelligence',
-    outcome: 'The demo is being built.',
-    href: '/lab/pulse',
-    tags: ['being-built'],
-  },
 ];
+
+// The CV keeps its own six cards, whatever order the case studies page uses.
+export const CV_CARDS: ProjectCard[] = [
+  '/lab/cortex',
+  '/lab/neuron',
+  '/projects/exnulla-site',
+  '/projects/stream-ops',
+  '/projects/space-server',
+  '/projects/nexus',
+].map((href) => PROJECT_CARDS.find((p) => p.href === href)!);
 
 export const PROJECT_DETAILS: ProjectDetail[] = [
   {
@@ -199,7 +209,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       {
         heading: 'Status',
         body: [
-          'ExNulla uses Arch for its own work; the specification stack for Cortex is kept in it.',
+          'ExNulla uses Arch for its own work.',
           'Access is a beta by request, granted individually. No price or date is announced.',
         ],
       },

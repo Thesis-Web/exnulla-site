@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { LINKS, PROJECT_CARDS } from '../components/siteConfig';
+import { LINKS, CV_CARDS } from '../components/siteConfig';
 ---
 
 <BaseLayout
@@ -181,7 +181,7 @@ import { LINKS, PROJECT_CARDS } from '../components/siteConfig';
     <h2 style="margin:0 0 10px">Case studies (curated)</h2>
     <div class="grid grid-3">
       {
-        PROJECT_CARDS.slice(0, 6).map((p) => (
+        CV_CARDS.map((p) => (
           <article class="card">
             <h2 style="font-size:16px; margin:0 0 8px">{p.title}</h2>
             <p class="small" style="margin:0">
