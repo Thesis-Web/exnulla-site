@@ -31,6 +31,8 @@ try {
   const films = ['/lab/cortex/', '/lab/neuron/'];
   const shells = ['/lab/arch/', '/lab/pulse/'];
   for (const route of [home, '/lab/', ...films, ...shells, '/cv/', '/projects/']) {
+    // Leave the last page first, so a film still downloading there is not counted here.
+    await page.goto('about:blank');
     const mediaRequests = [];
     const observe = (request) => {
       if (/\.mp4(?:$|\?)/.test(request.url())) mediaRequests.push(request.url());
