@@ -30,27 +30,32 @@ export const FILMS = {
     transcript: [
       [
         '00:00',
-        "This is Cortex. It's memory for work. When I sit down with a new session, it doesn't start the project over. It starts from where the work actually is.",
+        "Cortex, a deterministic cognitive memory process. Cortex learns what you're building from your Arch Spec Stack.",
       ],
-      ['00:09', 'I tell it about a project in plain lines. First, what the project is.'],
-      ['00:15', 'Then a checkpoint: a piece of the work with a clear edge.'],
-      ['00:21', 'What I expect to be true when that checkpoint is done.'],
+      ['00:11', "It maintains the project's scope, its current state and its expected outcomes."],
+      [
+        '00:18',
+        'Every line is a memory event. Every file has a history, a place in time and a source.',
+      ],
       [
         '00:27',
-        "And where it stands today. Each of those lines is a run of its own, with its own time. Nothing here is a document. It's all state.",
+        'As state changes within scope, Cortex indexes the specification and records new memories.',
       ],
       [
-        '00:36',
-        'As a session works, it reports what it did, as a line, and Cortex reads it against what it already holds.',
+        '00:34',
+        'Judgment and reasoning compare each proposed change against both previous and expected state.',
       ],
       [
-        '00:44',
-        "Now I say the same thing twice. It isn't stored twice. It's the same memory with a new time on it, and that is how it tells time passing from new information.",
+        '00:42',
+        "Once a concept or process is learned, it's recalled, served and judged against the work at hand.",
       ],
-      ['00:54', 'When the checkpoint is done, I say so, and the state moves. The history stays.'],
       [
-        '01:01',
-        'The next session opens the project and finds the state, the time, and the grounding. Nothing to re-read. Cortex, by James Huson, at exnulla dot com.',
+        '00:50',
+        'When a checkpoint is satisfied, Cortex advances to the next task, hydrating a new agent with the context it needs to continue.',
+      ],
+      [
+        '00:59',
+        'Project state persists across sessions. You can walk away and let it build continuously, or pause for human review and pick up exactly where you left off.',
       ],
     ] as [string, string][],
   },
@@ -60,7 +65,7 @@ export const FILMS = {
     description:
       'Neuron is James Huson’s research engine for symbolic computing: words, their meanings and relationships laid into a live graph, with every run recorded and playable.',
     duration: 60,
-    silent: true,
+    silent: false,
     size: [2560, 1440],
     eyebrow: 'Experimental symbolic computing',
     summary:
@@ -76,23 +81,31 @@ export const FILMS = {
     transcript: [
       [
         '00:00',
-        'No sound. Neuron’s graph from its first points, played back fast from the engine’s own history. Every point is a word; every line is a relationship it formed on its own.',
+        'Neuron, a cognitive state transition machine. It translates the process of intelligence into computational operations.',
       ],
       [
-        '00:10',
-        'Runs come one after another: the engine reads its sources and lays each word in, with its meanings and relationships.',
+        '00:07',
+        "What you're watching is a brain coming alive in its environment. With the first prompt, a tree of discovery unfolds.",
       ],
       [
-        '00:25',
-        'The brightest, slightly larger points are the ones it has learned: they hold a definition, or start runs of their own.',
+        '00:13',
+        'Neuron asks itself questions, drawing on its state, time, events, knowledge, and memory.',
       ],
       [
-        '00:40',
-        'Definitions, meanings and formulas keep arriving, and the graph fills out around them.',
+        '00:18',
+        'Points represent words, connections represent relationships. As understanding develops, the points grow.',
       ],
       [
-        '00:52',
-        'One minute of play. The graph turns slowly; the movement you see is the graph growing.',
+        '00:24',
+        'In about a minute, the demo graph contains more than 141,000 words. Neuron has learned over 3,000, formed more than 19,000 relationships, and discovered, built, and used two new formulas.',
+      ],
+      [
+        '00:36',
+        'Now, ask the same question again. The storm is gone. What it learned, it recalls.',
+      ],
+      [
+        '00:42',
+        'What began as a design on paper is now a working demonstration with research continuing in teaching, reasoning, automation, and sensory input for robotics, inference, and machine cognition.',
       ],
     ] as [string, string][],
   },

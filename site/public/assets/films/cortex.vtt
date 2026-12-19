@@ -1,67 +1,52 @@
 WEBVTT
 
-00:00.775 --> 00:03.100
-This is Cortex. It's memory for work.
+00:00.800 --> 00:03.930
+Cortex, a deterministic cognitive memory process.
 
-00:03.150 --> 00:06.575
-When I sit down with a new session, it doesn't start the project over.
+00:06.309 --> 00:09.839
+Cortex learns what you're building from your Arch Spec Stack.
 
-00:06.625 --> 00:09.325
-It starts from where the work actually is.
+00:11.638 --> 00:13.148
+It maintains the project's scope,
 
-00:10.192 --> 00:12.567
-I tell it about a project in plain lines.
+00:13.418 --> 00:15.948
+its current state and its expected outcomes.
 
-00:12.617 --> 00:14.992
-First, what the project is.
+00:18.127 --> 00:19.777
+Every line is a memory event.
 
-00:15.901 --> 00:19.476
-Then a checkpoint: a piece of the work with a clear edge.
+00:21.776 --> 00:25.286
+Every file has a history, a place in time and a source.
 
-00:21.901 --> 00:25.276
-What I expect to be true when that checkpoint is done.
+00:27.365 --> 00:28.975
+As state changes within scope,
 
-00:27.901 --> 00:29.314
-And where it stands today.
+00:29.305 --> 00:32.935
+Cortex indexes the specification and records new memories.
 
-00:29.364 --> 00:32.388
-Each of those lines is a run of its own, with its own time.
+00:34.894 --> 00:37.574
+Judgment and reasoning compare each proposed change
 
-00:32.438 --> 00:33.826
-Nothing here is a document.
+00:37.614 --> 00:40.204
+against both previous and expected state.
 
-00:33.876 --> 00:35.401
-It's all state.
+00:42.103 --> 00:44.293
+Once a concept or process is learned,
 
-00:36.276 --> 00:40.389
-As a session works, it reports what it did, as a line, and Cortex reads
+00:44.463 --> 00:48.333
+it's recalled, served and judged against the work at hand.
 
-00:40.439 --> 00:42.651
-it against what it already holds.
+00:50.212 --> 00:53.942
+When a checkpoint is satisfied, Cortex advances to the next task,
 
-00:44.785 --> 00:46.685
-Now I say the same thing twice.
+00:54.012 --> 00:57.202
+hydrating a new agent with the context it needs to continue.
 
-00:46.735 --> 00:48.410
-It isn't stored twice.
+00:59.341 --> 01:01.161
+Project state persists across sessions.
 
-00:48.460 --> 00:51.785
-It's the same memory with a new time on it, and that is how it tells time
+01:01.201 --> 01:04.031
+You can walk away and let it build continuously,
 
-00:51.835 --> 00:54.010
-passing from new information.
-
-00:54.902 --> 00:57.927
-When the checkpoint is done, I say so, and the state moves.
-
-00:57.977 --> 00:59.727
-The history stays.
-
-01:01.886 --> 01:05.261
-The next session opens the project and finds the state, the time, and the
-
-01:05.311 --> 01:07.574
-grounding. Nothing to re-read.
-
-01:07.624 --> 01:11.286
-Cortex, by James Huson, at exnulla dot com.
+01:04.361 --> 01:08.531
+or pause for human review and pick up exactly where you left off.

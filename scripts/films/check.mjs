@@ -109,15 +109,14 @@ try {
         return result;
       });
       assert.ok(Math.abs(state.duration - expectedSeconds) < 0.75, `Duration: ${route}`);
-      // The Neuron film (12-19) is silent and 2560x1440; the others are narrated at 1920x1200.
-      const silent = route === '/lab/neuron/';
-      if (!silent)
-        assert.ok(
-          await video.evaluate((element) => (element.webkitAudioDecodedByteCount ?? 1) > 0),
-          `Audio decoded: ${route}`,
-        );
-      assert.equal(state.width, silent ? 2560 : 1920);
-      assert.equal(state.height, silent ? 1440 : 1200);
+      assert.ok(
+        await video.evaluate((element) => (element.webkitAudioDecodedByteCount ?? 1) > 0),
+        `Audio decoded: ${route}`,
+      );
+      // The Neuron film (12-19) is 2560x1440; the others are 1920x1200.
+      const big = route === '/lab/neuron/';
+      assert.equal(state.width, big ? 2560 : 1920);
+      assert.equal(state.height, big ? 1440 : 1200);
       assert.equal(state.error, null);
       await page.waitForFunction(() => !document.querySelector('video').seeking);
       results.push({ route, playback: 'passed', ...state });
