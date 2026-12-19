@@ -97,14 +97,14 @@ export const FILMS = {
       ],
       [
         '00:24',
-        'In about a minute, the demo graph contains more than 141,000 words. Neuron has learned over 3,000, formed more than 19,000 relationships, and discovered, built, and used two new formulas.',
+        'The demo graph contains more than 141,000 words. Neuron has learned over 3,000, formed more than 19,000 relationships, and discovered, built, and used two new formulas.',
       ],
       [
         '00:36',
         'Now, ask the same question again. The storm is gone. What it learned, it recalls.',
       ],
       [
-        '00:42',
+        '00:41',
         'What began as a design on paper is now a working demonstration with research continuing in teaching, reasoning, automation, and sensory input for robotics, inference, and machine cognition.',
       ],
     ] as [string, string][],
@@ -114,3 +114,24 @@ export const FILMS = {
 export type FilmId = keyof typeof FILMS;
 export const PUBLIC_ORIGIN = 'https://www.exnulla.com';
 export const FILM_PUBLISHED = '2026-11-10T18:30:00-06:00';
+
+// Product demo pages that have no film yet: /lab/arch/ and /lab/pulse/.
+// The descriptors are the owner's words (2026-12-19). When a film exists,
+// the entry moves into FILMS and the page into lab/[film].astro.
+export const DEMOS_BEING_BUILT = {
+  arch: {
+    name: 'Arch',
+    product: 'Arch Spec Stack',
+    descriptor: 'Specification Engineering',
+    example: 'https://arch.exnulla.com/',
+    exampleLabel: 'Open the live example, the Hello World stack',
+  },
+  pulse: {
+    name: 'Pulse',
+    product: '',
+    descriptor: 'market intelligence engine',
+    example: '',
+    exampleLabel: '',
+  },
+};
+export type DemoId = keyof typeof DEMOS_BEING_BUILT;

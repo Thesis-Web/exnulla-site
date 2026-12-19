@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEMOS_BEING_BUILT, type DemoId } from '../data/films';
+
+const { demo } = Astro.props as { demo: DemoId };
+const item = DEMOS_BEING_BUILT[demo];
+const line = `${item.name} — ${item.descriptor}`;
+---
+
+<BaseLayout
+  title={`${line} | James Huson, ExNulla`}
+  description={`${line}. The demo for this page is being built.`}
+  active="lab"
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/lab">Lab</a><span aria-hidden="true">/</span><span>{item.name}</span>
+  </nav>
+  <div class="kicker">{item.descriptor}</div>
+  <h1 class="h1">{item.name}<span aria-hidden="true">.</span></h1>
+  {item.product && <p class="sub">{item.product}</p>}
+  <div class="card building">
+    <div class="kicker">Demo being built</div>
+    <p>The demo for this page is being built.</p>
+    {
+      item.example && (
+        <a class="btn ghost" href={item.example}>
+          {item.exampleLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+  </div>
+  <div class="btnrow">
+    <a class="btn ghost" href="/lab/cortex">Explore Cortex <span aria-hidden="true">↗</span></a>
+    <a class="btn ghost" href="/lab/neuron">Explore Neuron <span aria-hidden="true">↗</span></a>
+  </div>
+  <style>
+    .breadcrumbs {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 34px;
+    }
+    .breadcrumbs a {
+      text-underline-offset: 4px;
+    }
+    .h1 {
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 550;
+      letter-spacing: -0.055em;
+    }
+    .h1 span {
+      color: #7de0c8;
+    }
+    .building {
+      max-width: 640px;
+      margin: 32px 0;
+    }
+    .building p {
+      margin: 10px 0 18px;
+    }
+  </style>
+</BaseLayout>

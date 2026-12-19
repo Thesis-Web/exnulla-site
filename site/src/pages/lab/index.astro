@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LAB_TILES } from '../../components/siteConfig';
 import FilmCards from '../../components/FilmCards.astro';
+import { DEMOS_BEING_BUILT } from '../../data/films';
 
 const tierLabel = (t: 1 | 2 | 3) =>
   t === 1 ? 'Tier 1 (light)' : t === 2 ? 'Tier 2 (iframe)' : 'Tier 3 (heavy)';
@@ -31,6 +32,19 @@ const tierLabel = (t: 1 | 2 | 3) =>
       and a readable transcript.
     </p>
     <FilmCards images />
+    <p class="small" style="margin-top:18px">
+      Demo being built:
+      {
+        Object.entries(DEMOS_BEING_BUILT).map(([id, d], i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={`/lab/${id}`}>
+              {d.name} — {d.descriptor}
+            </a>
+          </>
+        ))
+      }
+    </p>
   </section>
 
   <h2>Interactive engineering demos</h2>

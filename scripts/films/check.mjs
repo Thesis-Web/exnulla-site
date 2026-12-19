@@ -24,7 +24,13 @@ try {
     if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
   });
 
-  for (const route of ['/', '/lab/', '/lab/cortex/', '/lab/neuron/', '/cv/', '/projects/']) {
+  // On the live site '/' is the Arch landing, served by the Arch server; nginx serves
+  // the home page (index.html, canonical '/') at /about/. A local preview has it at '/'.
+  const local = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(base);
+  const home = local ? '/' : '/about/';
+  const films = ['/lab/cortex/', '/lab/neuron/'];
+  const shells = ['/lab/arch/', '/lab/pulse/'];
+  for (const route of [home, '/lab/', ...films, ...shells, '/cv/', '/projects/']) {
     const mediaRequests = [];
     const observe = (request) => {
       if (/\.mp4(?:$|\?)/.test(request.url())) mediaRequests.push(request.url());
@@ -43,7 +49,7 @@ try {
     );
     assert.equal(
       await page.locator('link[rel="canonical"]').getAttribute('href'),
-      `https://www.exnulla.com${route}`,
+      `https://www.exnulla.com${route === home ? '/' : route}`,
     );
     assert.equal(mediaRequests.length, 0, `No video request before play: ${route}`);
     page.off('request', observe);
@@ -55,11 +61,11 @@ try {
         false,
         `No overflow: ${route} at ${width}`,
       );
-      if (route === '/')
+      if (route === home)
         await page.screenshot({ path: `${output}/landing-${width}.png`, fullPage: false });
     }
 
-    if (route.startsWith('/lab/') && route !== '/lab/') {
+    if (films.includes(route)) {
       const id = route.split('/')[2];
       const schemas = await page
         .locator('script[type="application/ld+json"]')
