@@ -126,6 +126,12 @@ export const PROJECT_CARDS: ProjectCard[] = [
     href: 'https://arch.exnulla.com/',
     tags: ['spec-driven', 'provenance', 'ai-builders', 'beta'],
   },
+  {
+    title: 'Pulse: live market signal intelligence',
+    outcome: 'The demo is being built.',
+    href: '/lab/pulse',
+    tags: ['being-built'],
+  },
 ];
 
 export const PROJECT_DETAILS: ProjectDetail[] = [

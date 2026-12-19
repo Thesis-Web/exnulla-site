@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { LINKS } from '../components/siteConfig';
 ---
 
-<BaseLayout title="Contact — ExNulla" description="Contact + key links." active="contact">
+<BaseLayout title="Contact — ExNulla" description="Contact, CV + key links." active="contact">
   <div class="kicker">Contact</div>
   <h1 class="h1">Contact</h1>
   <p class="sub">
@@ -14,6 +14,7 @@ import { LINKS } from '../components/siteConfig';
     <a class="btn primary" href={LINKS.linkedin} target="_blank" rel="noreferrer"
       >Message on LinkedIn</a
     >
+    <a class="btn ghost" href="/cv">View CV</a>
     <a class="btn ghost" href="/links">Links Hub</a>
     <a class="btn ghost" href={LINKS.email}>Email (secondary)</a>
   </div>
@@ -37,6 +38,7 @@ import { LINKS } from '../components/siteConfig';
           >GitHub (Thesis-Web)</a
         >
         <a class="btn ghost" href={LINKS.email}>Email</a>
+        <a class="btn ghost" href="/cv">CV</a>
       </div>
     </div>
   </section>

@@ -129,7 +129,7 @@ export const DEMOS_BEING_BUILT = {
   pulse: {
     name: 'Pulse',
     product: '',
-    descriptor: 'market intelligence engine',
+    descriptor: 'Live Market Signal Intelligence',
     example: '',
     exampleLabel: '',
   },
