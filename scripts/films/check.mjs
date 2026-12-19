@@ -30,7 +30,8 @@ try {
   const home = local ? '/' : '/about/';
   const films = ['/lab/cortex/', '/lab/neuron/'];
   const shells = ['/lab/arch/', '/lab/pulse/'];
-  for (const route of [home, '/lab/', ...films, ...shells, '/cv/', '/projects/']) {
+  const pages = ['/cv/', '/projects/', '/projects/arch-spec-stack/'];
+  for (const route of [home, '/lab/', ...films, ...shells, ...pages]) {
     // Leave the last page first, so a film still downloading there is not counted here.
     await page.goto('about:blank');
     const mediaRequests = [];

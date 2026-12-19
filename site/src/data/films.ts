@@ -125,6 +125,7 @@ export const DEMOS_BEING_BUILT = {
     descriptor: 'Specification Engineering',
     example: 'https://arch.exnulla.com/',
     exampleLabel: 'Open the live example, the Hello World stack',
+    study: '/projects/arch-spec-stack',
   },
   pulse: {
     name: 'Pulse',
@@ -132,6 +133,7 @@ export const DEMOS_BEING_BUILT = {
     descriptor: 'Live Market Signal Intelligence',
     example: '',
     exampleLabel: '',
+    study: '',
   },
 };
 export type DemoId = keyof typeof DEMOS_BEING_BUILT;

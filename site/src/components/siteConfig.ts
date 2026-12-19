@@ -123,7 +123,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     title: 'Arch Spec Stack: every build decision, traced to your words',
     outcome:
       'Four files (prose, outline, blueprint, engineering spec) where every line pins back to the words it came from, so an AI builder’s drift and invented rules show up before the build does. Beta by request.',
-    href: 'https://arch.exnulla.com/',
+    href: '/projects/arch-spec-stack',
     tags: ['spec-driven', 'provenance', 'ai-builders', 'beta'],
   },
   {
@@ -135,6 +135,76 @@ export const PROJECT_CARDS: ProjectCard[] = [
 ];
 
 export const PROJECT_DETAILS: ProjectDetail[] = [
+  {
+    slug: 'arch-spec-stack',
+    title: 'Arch Spec Stack',
+    kicker: 'Specification Engineering',
+    outcome:
+      'A spec-stack editor for work handed to AI builders: four files, from the owner’s prose down to the engineering spec, where every line pins to the words that justify it, so a drifted or invented decision can be traced and challenged. In beta by request.',
+    tags: ['spec-driven', 'provenance', 'ai-builders', 'access-control', 'node', 'beta'],
+    links: [
+      { label: 'Arch product page', href: '/lab/arch' },
+      { label: 'Live example: the Hello World stack', href: 'https://arch.exnulla.com/' },
+    ],
+    sections: [
+      {
+        heading: 'Problem',
+        body: [
+          'Ask an AI builder to fix a failing build and it may change the test instead, add an exception nobody gave, and report that the exception was in the spec. Those are three different failures: drift changes the goal, invention adds a rule, and a hallucination makes that rule sound like something you agreed to.',
+          'A green test does not settle it. The question that settles it is: which words gave the builder permission?',
+        ],
+      },
+      {
+        heading: 'Method: four files and pins',
+        body: [
+          'A stack is four files, written in order: the owner’s Prose, an Outline of requirements, a Blueprint of how it will work, and an Engineering Spec of precise steps and checks.',
+          'Each line below the Prose carries pins: links to the lines above it that justify it. A pin connects an instruction to the passage that supports it, so a reviewer can start at the check the builder was given and follow it back to the person who asked for the work.',
+          'The editor can flag a missing pin or a change to the words a pin points to. A person decides whether those words actually support the decision; a pin to an unrelated sentence is still a bad specification.',
+        ],
+      },
+      {
+        heading: 'Worked example: Hello World!',
+        body: [
+          'The public example stack is a small job: print Hello World! once, with no newline. A build that emits a thirteenth byte and a builder that then relaxes the comparison leave a passing test and a wrong build.',
+          'One path through that stack, in reviewer order: Spec line E3.4 (compare each output byte for byte, including length) pins to Blueprint line B2.28 (the expected sequence is 12 bytes), which pins to Outline line R1.26 (the exact 12-character sequence, with no additional characters), which pins to Prose line L9, the owner’s own sentence.',
+          'Followed upward, the answer to “who said the extra character was okay?” is nobody. The decision is to keep the test and fix the output.',
+          'The failure is staged to show the method. It is not a measured result or an account of any model’s behaviour.',
+        ],
+      },
+      {
+        heading: 'Architecture',
+        body: [
+          'The editor runs as a web app: one Node process with no packages to install, behind an ordinary HTTPS web server.',
+          'The server holds each stack, checks the login on every request, and enforces the level there. A builder login is never sent an expected output and cannot write outside the files it was given. Taking a login’s access away works on its next request.',
+          'Levels are a table kept per stack: owner, arch, judge, audit and builder by default. The owner can change a level or add one. Nothing is blocked, but each consequence is spelled out before the change is saved, and the change is a revision that can be restored.',
+          'People and LLM seats each get their own login. The settings that define the levels are refused to any login marked as an LLM or agent.',
+        ],
+      },
+      {
+        heading: 'Judging the build',
+        body: [
+          'Every spec line has a verdict: pass, progress, fail, or refused. The server stamps who gave it, at which level, against which revision, and when.',
+          'If the line, its pins or its expected output change after a verdict, the verdict shows stale and the line is judged again.',
+          'Provenance entries record what was tried and why. They are only ever added and are numbered on their line. The judge and the auditor write them but are never sent them, so the record cannot become a channel between the two.',
+          'The owner can ratify a section. Its lines are then locked until the owner unratifies them.',
+        ],
+      },
+      {
+        heading: 'Limits',
+        body: [
+          'Arch does not promise identical output from every model, guaranteed detection of drift, or automatic repair. It supports a method: guided writing, precise pins, and review against the original intent.',
+          'Whether a pinned stack reduces rework is still to be shown. The proposed evaluation: give independent builders the same job with and without a pinned stack, and count how often they need clarification, how often they change the acceptance test, and how often the first build meets the original requirement.',
+        ],
+      },
+      {
+        heading: 'Status',
+        body: [
+          'ExNulla uses Arch for its own work; the specification stack for Cortex is kept in it.',
+          'Access is a beta by request, granted individually. No price or date is announced.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'nexus',
     title: 'Nexus',

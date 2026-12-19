@@ -28,6 +28,13 @@ const line = `${item.name} — ${item.descriptor}`;
         </a>
       )
     }
+    {
+      item.study && (
+        <a class="btn ghost" href={item.study}>
+          Read the case study
+        </a>
+      )
+    }
   </div>
   <div class="btnrow">
     <a class="btn ghost" href="/lab/cortex">Explore Cortex <span aria-hidden="true">↗</span></a>
