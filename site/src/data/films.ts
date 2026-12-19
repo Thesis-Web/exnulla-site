@@ -123,8 +123,8 @@ export const DEMOS_BEING_BUILT = {
     name: 'Arch',
     product: 'Arch Spec Stack',
     descriptor: 'Specification Engineering',
-    example: 'https://arch.exnulla.com/',
-    exampleLabel: 'Open the live example, the Hello World stack',
+    example: 'https://exnulla.com/',
+    exampleLabel: 'Open Arch at exnulla.com',
     study: '/projects/arch-spec-stack',
   },
   pulse: {

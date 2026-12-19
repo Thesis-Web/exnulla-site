@@ -154,7 +154,8 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     tags: ['spec-driven', 'provenance', 'ai-builders', 'access-control', 'node', 'beta'],
     links: [
       { label: 'Arch product page', href: '/lab/arch' },
-      { label: 'Live example: the Hello World stack', href: 'https://arch.exnulla.com/' },
+      { label: 'Arch at exnulla.com', href: 'https://exnulla.com/' },
+      { label: 'Learn', href: 'https://exnulla.com/#learn' },
     ],
     sections: [
       {
