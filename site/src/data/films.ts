@@ -5,6 +5,8 @@ export const FILMS = {
     description:
       'Cortex and Neuron, recorded from the live research engine and narrated: a define run, the runs under one line, a meaning changed, a receipt played back, and a project held across sessions. Research and engineering by James Huson.',
     duration: 80,
+    silent: false,
+    size: [1920, 1200],
   },
   cortex: {
     name: 'Cortex',
@@ -12,6 +14,8 @@ export const FILMS = {
     description:
       'Cortex is James Huson’s research system for persistent memory in LLM work: a project’s scope, checkpoints, time and reports, held in a live engine so a new session starts from the state of the work.',
     duration: 72,
+    silent: false,
+    size: [1920, 1200],
     eyebrow: 'Persistent context for AI work',
     summary:
       'A new AI session should not mean starting the project over. Cortex holds a project’s scope, its checkpoints and what each session reported, with time, so the next session starts from the state of the work rather than a transcript.',
@@ -55,7 +59,9 @@ export const FILMS = {
     title: 'See the connections.',
     description:
       'Neuron is James Huson’s research engine for symbolic computing: words, their meanings and relationships laid into a live graph, with every run recorded and playable.',
-    duration: 79,
+    duration: 60,
+    silent: true,
+    size: [2560, 1440],
     eyebrow: 'Experimental symbolic computing',
     summary:
       'Every point in the graph is a word the engine knows; every line is a connection it made for itself. Ask it to define a word it has never been given and it reads its sources and works the word in, along with every word it met on the way. Ask again, and nothing runs.',
@@ -70,32 +76,24 @@ export const FILMS = {
     transcript: [
       [
         '00:00',
-        "This is Neuron. I won't tell you how it works, but I can show you what it does. Every point is a word. Every line is a relationship it formed on its own.",
+        'No sound. Neuron’s graph from its first points, played back fast from the engine’s own history. Every point is a word; every line is a relationship it formed on its own.',
       ],
-      ['00:10', "I'll start with a word it has never been given."],
       [
-        '00:14',
-        'The line I typed is the primary run. Underneath it, the engine spawns its own secondary runs, one for every thing it had to understand on the way. Those are the counts.',
+        '00:10',
+        'Runs come one after another: the engine reads its sources and lays each word in, with its meanings and relationships.',
       ],
-      ['00:25', 'Now a different word.'],
       [
-        '00:28',
-        'Look at the last row. Every question has a shape, and the first time it meets a new one it works out a formula. Here the formula was already there, so it used it again.',
+        '00:25',
+        'The brightest, slightly larger points are the ones it has learned: they hold a definition, or start runs of their own.',
       ],
-      ['00:38', "A meaning isn't fixed."],
       [
-        '00:42',
-        'I can tell it, in one line, that a word means something else, and the relationships move with it. No retraining, no rebuild. Just a change of state, with a time on it.',
+        '00:40',
+        'Definitions, meanings and formulas keep arriving, and the graph fills out around them.',
       ],
       [
         '00:52',
-        'Ask for the word again and it answers from memory. The run it did is still there, as a receipt.',
+        'One minute of play. The graph turns slowly; the movement you see is the graph growing.',
       ],
-      [
-        '00:59',
-        "So let's play it back. This is the path through the graph, hop by hop. Every hop is readable, which means every answer can be audited. Learning happens at build time. This is runtime, and it's quick.",
-      ],
-      ['01:11', "That's Neuron. Research and engineering by James Huson, at exnulla dot com."],
     ] as [string, string][],
   },
 };

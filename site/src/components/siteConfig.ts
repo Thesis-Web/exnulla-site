@@ -119,6 +119,13 @@ export const PROJECT_CARDS: ProjectCard[] = [
     tags: ['policy-engine', 'iam', 'rbac', 'mcp', 'agent-governance'],
     repo: 'https://github.com/Thesis-Web/nexus',
   },
+  {
+    title: 'Arch Spec Stack: every build decision, traced to your words',
+    outcome:
+      'Four files (prose, outline, blueprint, engineering spec) where every line pins back to the words it came from, so an AI builder’s drift and invented rules show up before the build does. Beta by request.',
+    href: 'https://arch.exnulla.com/',
+    tags: ['spec-driven', 'provenance', 'ai-builders', 'beta'],
+  },
 ];
 
 export const PROJECT_DETAILS: ProjectDetail[] = [

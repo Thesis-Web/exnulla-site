@@ -3,18 +3,19 @@ import { FILMS, type FilmId } from '../data/films';
 type Props = { film: FilmId };
 const { film } = Astro.props;
 const item = FILMS[film];
+const [w, h] = item.size;
 ---
 
-<figure class="product-film">
+<figure class="product-film" style={`--film-ar: ${w} / ${h}`}>
   <div class="film-frame">
     <video
       controls
       playsinline
       preload="none"
       poster={`/assets/films/${film}-poster.webp`}
-      width="1280"
-      height="800"
-      aria-label={`${item.name}: ${item.title} ${item.duration}-second film recorded from the live engine, narrated.`}
+      width={w}
+      height={h}
+      aria-label={`${item.name}: ${item.title} ${item.duration}-second film recorded from the live engine, ${item.silent ? 'without sound, described in the transcript' : 'narrated'}.`}
       aria-describedby={`film-note-${film}`}
     >
       <source src={`/assets/films/${film}.mp4`} type="video/mp4" />
@@ -36,7 +37,11 @@ const item = FILMS[film];
     </button>
   </div>
   <figcaption id={`film-note-${film}`}>
-    <span>{item.duration}s · Recorded from the live engine · Narrated, captioned</span>
+    <span
+      >{item.duration}s · Recorded from the live engine · {
+        item.silent ? 'No sound, described' : 'Narrated, captioned'
+      }</span
+    >
     <a href={film === 'overview' ? '/lab#product-films' : '#transcript'}
       >Read the {film === 'overview' ? 'project summaries' : 'transcript'}
       <span aria-hidden="true">↗</span></a
@@ -89,7 +94,7 @@ const item = FILMS[film];
   video {
     width: 100%;
     height: auto;
-    aspect-ratio: 8 / 5;
+    aspect-ratio: var(--film-ar, 8 / 5);
     display: block;
   }
   video[hidden],
@@ -110,6 +115,8 @@ const item = FILMS[film];
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: var(--film-ar, 8 / 5);
+    object-fit: cover;
   }
   .film-cover:focus-visible {
     outline: 3px solid #7de0c8;
