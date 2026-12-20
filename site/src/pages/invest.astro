@@ -1,0 +1,636 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../components/siteConfig';
+
+// The portfolio, grouped by how far along each product is. A status says only what is true today.
+const groups = [
+  {
+    name: 'Commercialization',
+    about: 'Tools we built for our own work, now being brought to customers.',
+    rows: [
+      {
+        product: 'Pulse',
+        tech: 'Live Signal Market Intelligence',
+        status: 'Engine running · web app in specification',
+        href: '/lab/pulse',
+      },
+      {
+        product: 'Arch',
+        tech: 'Specification Engineering Platform',
+        status: 'Live beta, by request',
+        href: '/lab/arch',
+      },
+      {
+        product: 'Keel',
+        tech: 'Agentic Software Development Platform',
+        status: 'In development',
+        href: '',
+      },
+      {
+        product: 'Bridge',
+        tech: 'AI Consumption & Cost Intelligence',
+        status: 'In use in-house · web application to follow',
+        href: '',
+      },
+      {
+        product: 'CERS',
+        tech: 'Engineering & Building Conformance',
+        status: 'In testing · California & Texas first',
+        href: '',
+      },
+    ],
+  },
+  {
+    name: 'Advanced Development',
+    about: 'Working systems being proven before they are offered.',
+    rows: [
+      {
+        product: 'Nexus',
+        tech: 'AI Governance & Access Control',
+        status: 'In testing',
+        href: '',
+      },
+    ],
+  },
+  {
+    name: 'Frontier Research',
+    about: 'The longer work the tools above were built to serve.',
+    rows: [
+      {
+        product: 'Cortex',
+        tech: 'Persistent Cognitive Memory',
+        status: 'Research & development',
+        href: '/lab/cortex',
+      },
+      {
+        product: 'Neuron',
+        tech: 'State-Transition Cognition Machine',
+        status: 'Research & development',
+        href: '/lab/neuron',
+      },
+    ],
+  },
+];
+
+const proof = [
+  {
+    label: 'Arch Spec Stack',
+    what: 'The live beta. Accounts are given by request.',
+    href: 'https://exnulla.com/',
+    go: 'Open Arch',
+  },
+  {
+    label: 'Orbital thermal tool',
+    what: 'A working engineering tool, open to use.',
+    href: 'https://orbital.exnulla.com/',
+    go: 'Open the tool',
+  },
+  {
+    label: 'Cortex and Neuron',
+    what: 'The research, shown on film.',
+    href: '/lab',
+    go: 'Open the Lab',
+  },
+  {
+    label: 'Case studies',
+    what: 'What was built, how, and what it did.',
+    href: '/projects',
+    go: 'Read the case studies',
+  },
+];
+---
+
+<BaseLayout
+  title="Invest — ExNulla"
+  description="ExNulla commercializes the tools it builds today to fund the breakthroughs it pursues tomorrow. The portfolio, the strategy, and how to start a conversation."
+  active="invest"
+>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <section class="hero">
+    <div class="halo" id="halo" aria-hidden="true"></div>
+    <p class="name">ExNulla</p>
+    <p class="tag">Research. Engineering. Commercialization.</p>
+    <h1 class="line">
+      We commercialize the tools we build today to fund the breakthroughs we pursue tomorrow.
+    </h1>
+    <p class="lede">
+      <strong>We build what the market has yet to solve.</strong> ExNulla is a technology research and
+      development company focused on solving complex problems in artificial intelligence, software engineering,
+      automation and machine cognition.
+    </p>
+    <p class="lede">
+      We identify emerging market needs, develop proprietary solutions and pursue the fastest viable
+      path to commercialization through direct deployment, licensing or strategic acquisition.
+    </p>
+    <div class="go">
+      <a class="pill lead" href="#talk">Discuss Investment Opportunities</a>
+      <a class="pill" href="#portfolio">See the portfolio</a>
+    </div>
+  </section>
+
+  <section class="panel" id="portfolio" aria-labelledby="pTitle">
+    <p class="k">Current Portfolio</p>
+    <h2 id="pTitle">Eight products, in three stages.</h2>
+    {
+      groups.map((g) => (
+        <div class="group">
+          <div class="ghead">
+            <h3>{g.name}</h3>
+            <p>{g.about}</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Technology</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.href ? <a href={r.href}>{r.product}</a> : r.product}</th>
+                  <td>{r.tech}</td>
+                  <td class="st">{r.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="panel" aria-labelledby="sTitle">
+    <p class="k">Our Strategy</p>
+    <h2 id="sTitle">The tools pay for the research.</h2>
+    <p>
+      We commercialize the tools we develop to solve our own engineering challenges while advancing
+      longer-term research with significant market potential.
+    </p>
+    <p>
+      This approach creates multiple opportunities for revenue, intellectual property development
+      and strategic partnerships throughout the research lifecycle.
+    </p>
+  </section>
+
+  <section class="panel" aria-labelledby="wTitle">
+    <p class="k">See it working</p>
+    <h2 id="wTitle">Open it yourself.</h2>
+    <div class="proof">
+      {
+        proof.map((p) => (
+          <a class="pcard" href={p.href}>
+            <b>{p.label}</b>
+            <span>{p.what}</span>
+            <i>
+              {p.go} <span aria-hidden="true">→</span>
+            </i>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="fTitle">
+    <p class="k">Founder</p>
+    <h2 id="fTitle">James Huson</h2>
+    <p>
+      ExNulla is founded and run by James Huson: more than twenty years of technical and operations
+      experience, and hands-on software and applied AI systems engineering since early 2026.
+    </p>
+    <div class="go left">
+      <a class="pill" href="/cv">Read the CV</a>
+      <a class="pill" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="panel talk" id="talk" aria-labelledby="tTitle">
+    <p class="k">Investment Opportunities</p>
+    <h2 id="tTitle">Start a conversation.</h2>
+    <p>
+      ExNulla welcomes conversations with investors, strategic partners and technology companies
+      interested in accelerating the development and deployment of our portfolio.
+    </p>
+    <form id="investForm" novalidate>
+      <div class="fields">
+        <label class="field">
+          <span>Email address</span>
+          <input id="iEmail" type="email" autocomplete="email" maxlength="254" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Anything you would like James to know (optional)</span>
+          <textarea id="iNote" maxlength="1000" rows="4"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">
+          Leave this empty <input id="iHp" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <p class="msg" id="iMsg" role="status" aria-live="polite"></p>
+      <p class="send">
+        <button class="pill lead" id="iGo">Discuss Investment Opportunities</button>
+      </p>
+      <p class="fine">Your email is used only to reply.</p>
+    </form>
+  </section>
+
+  <script>
+    import { startSky } from '../scripts/sky.js';
+
+    // The same sky as the landing, drawn behind the page with the shell where the halo sits.
+    const canvas = document.getElementById('sky');
+    const halo = document.getElementById('halo');
+    const wake = startSky(
+      canvas,
+      () => {
+        const r = halo.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.width * 0.5 };
+      },
+      () => !document.hidden,
+    );
+    if (wake) {
+      document.documentElement.classList.add('gl');
+      document.addEventListener('visibilitychange', () => !document.hidden && wake());
+    }
+
+    // Notes for James go to the sign-up relay on exnulla.com, the same one the landing uses.
+    const form = document.getElementById('investForm');
+    const email = document.getElementById('iEmail');
+    const note = document.getElementById('iNote');
+    const hp = document.getElementById('iHp');
+    const msg = document.getElementById('iMsg');
+    const go = document.getElementById('iGo');
+    const say = (text, bad = false) => {
+      msg.textContent = text;
+      msg.classList.toggle('bad', bad);
+    };
+    let busy = false;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const address = email.value.trim();
+      if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+        say('Please check the email address.', true);
+        email.focus();
+        return;
+      }
+      const body = {
+        kind: 'invest',
+        email: address,
+        interests: [],
+        note: note.value.trim().slice(0, 1000),
+        hp: hp.value,
+      };
+      busy = true;
+      go.disabled = true;
+      say('Sending…');
+      try {
+        const r = await fetch('/api/dispatch/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          credentials: 'same-origin',
+          cache: 'no-store',
+        });
+        if (r.ok) {
+          form.classList.add('sent');
+          say('Sent. James will write back.');
+          email.value = '';
+          note.value = '';
+        } else if (r.status === 429) say('Too many tries from here. Please try again later.', true);
+        else if (r.status === 400) say('Please check the email address.', true);
+        else say('That didn’t go through. Please try again in a minute.', true);
+      } catch {
+        say('That didn’t go through. Please try again in a minute.', true);
+      } finally {
+        busy = false;
+        go.disabled = false;
+      }
+    });
+  </script>
+
+  <style>
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+    :global(html.gl) #sky {
+      opacity: 1;
+    }
+    .hero {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      text-align: center;
+      padding: 8px 0 56px;
+    }
+    .halo {
+      width: min(42vmin, 360px);
+      aspect-ratio: 1;
+    }
+    .name {
+      margin: 0;
+      color: #e8eefc;
+      font-size: 15px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .tag {
+      margin: 0;
+      color: #a7b0c7;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .line {
+      margin: 6px 0 0;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: #e8eefc;
+      max-width: 24em;
+    }
+    .lede {
+      margin: 0;
+      max-width: 44em;
+      color: #c3cbe0;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .lede strong {
+      color: #e8eefc;
+      font-weight: 600;
+    }
+    .go {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .go.left {
+      justify-content: flex-start;
+    }
+    .pill {
+      display: inline-block;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      cursor: pointer;
+      color: #dfe6f7;
+      background: rgba(10, 14, 28, 0.55);
+      border: 1px solid rgba(200, 215, 255, 0.16);
+      padding: 11px 20px;
+      border-radius: 999px;
+    }
+    .pill.lead {
+      border-color: rgba(200, 215, 255, 0.32);
+      background: rgba(16, 24, 46, 0.7);
+    }
+    .pill:hover,
+    .pill:focus-visible {
+      border-color: #a2e9cf;
+      color: #fff;
+      background: rgba(20, 30, 50, 0.7);
+      outline: none;
+    }
+    .pill:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .panel {
+      margin: 0 auto 22px;
+      max-width: 920px;
+      padding: 26px 28px;
+      border: 1px solid rgba(200, 215, 255, 0.16);
+      border-radius: 16px;
+      background: rgba(6, 10, 22, 0.78);
+      scroll-margin-top: 84px;
+    }
+    .panel h2 {
+      margin: 6px 0 14px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #e8eefc;
+    }
+    .panel p {
+      margin: 0 0 12px;
+      max-width: 62em;
+      color: #c3cbe0;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .panel p.k {
+      margin: 0;
+      color: #8f9bb8;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .group {
+      margin-top: 22px;
+    }
+    .ghead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(200, 215, 255, 0.16);
+    }
+    .ghead h3 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #a2e9cf;
+    }
+    .ghead p {
+      margin: 0;
+      font-size: 14px;
+      color: #8f9bb8;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    thead th {
+      padding: 10px 12px 4px 0;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #8f9bb8;
+    }
+    thead th:nth-child(1) {
+      width: 18%;
+    }
+    thead th:nth-child(2) {
+      width: 40%;
+    }
+    tbody th,
+    tbody td {
+      padding: 10px 12px 10px 0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+      line-height: 1.45;
+      border-top: 1px solid rgba(200, 215, 255, 0.08);
+    }
+    tbody tr:first-child th,
+    tbody tr:first-child td {
+      border-top: 0;
+    }
+    tbody th {
+      font-weight: 600;
+      color: #e8eefc;
+    }
+    tbody th a {
+      text-underline-offset: 4px;
+    }
+    tbody td {
+      color: #c3cbe0;
+    }
+    tbody td.st {
+      color: #a7b0c7;
+    }
+    .proof {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+    .pcard {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      padding: 16px;
+      text-decoration: none;
+      border: 1px solid rgba(200, 215, 255, 0.16);
+      border-radius: 12px;
+      background: rgba(10, 14, 28, 0.55);
+    }
+    .pcard b {
+      color: #e8eefc;
+      font-weight: 600;
+    }
+    .pcard span {
+      color: #a7b0c7;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .pcard i {
+      font-style: normal;
+      font-size: 14px;
+      color: #a2e9cf;
+      margin-top: 4px;
+    }
+    .pcard i span {
+      color: inherit;
+    }
+    .pcard:hover,
+    .pcard:focus-visible {
+      border-color: #a2e9cf;
+      outline: none;
+    }
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 520px;
+      margin-top: 8px;
+    }
+    .fields {
+      display: grid;
+      gap: 12px;
+    }
+    form.sent .fields,
+    form.sent .send,
+    form.sent .fine {
+      display: none;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+      color: #c3cbe0;
+      font-size: 13px;
+    }
+    .field input,
+    .field textarea {
+      font: inherit;
+      font-size: 15px;
+      color: #e8eefc;
+      background: rgba(2, 4, 12, 0.6);
+      border: 1px solid rgba(200, 215, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #a2e9cf;
+    }
+    .hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .panel p.msg {
+      margin: 0;
+      min-height: 1.2em;
+      color: #c3cbe0;
+      font-size: 14px;
+    }
+    .panel p.msg.bad {
+      color: #ffb4a8;
+    }
+    .panel p.send {
+      margin: 0;
+    }
+    .panel p.fine {
+      margin: 0;
+      color: #8f9bb8;
+      font-size: 12px;
+    }
+    @media (max-width: 640px) {
+      .panel {
+        padding: 20px 16px;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        display: grid;
+        gap: 2px;
+        padding: 12px 0;
+        border-top: 1px solid rgba(200, 215, 255, 0.08);
+      }
+      tbody tr:first-child {
+        border-top: 0;
+      }
+      tbody th,
+      tbody td {
+        display: block;
+        padding: 0;
+        border: 0;
+      }
+    }
+  </style>
+</BaseLayout>
