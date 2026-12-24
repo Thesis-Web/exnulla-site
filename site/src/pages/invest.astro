@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { LINKS } from '../components/siteConfig';
+import { LINKS, SUPPORT_LINK } from '../components/siteConfig';
 
 // The portfolio, grouped by how far along each product is. A status says only what is true today.
 const groups = [
@@ -238,6 +238,31 @@ const proof = [
       <p class="fine">Your email is used only to reply.</p>
     </form>
   </dialog>
+
+  {
+    SUPPORT_LINK && (
+      <section class="panel" id="support" aria-labelledby="uTitle">
+        <p class="k">Support ExNulla</p>
+        <h2 id="uTitle">Help the work along.</h2>
+        <p>
+          You do not have to be an investor to back this. Give any amount, once, and it goes to the work
+          on this page.
+        </p>
+        <p class="send">
+          <a class="pill lead" href={SUPPORT_LINK} rel="noopener">
+            Support ExNulla
+          </a>
+        </p>
+        <p class="fine">
+          This is a gift toward the work. It is not an investment and buys no shares, equity or stake in
+          ExNulla. ExNulla is a business, not a charity, so a gift is not tax-deductible.
+        </p>
+        <p class="fine">
+          Payment is taken on Stripe’s secure page. ExNulla never sees or stores your card number.
+        </p>
+      </section>
+    )
+  }
 
   <script>
     import { startSky } from '../scripts/sky.js';
@@ -660,6 +685,12 @@ const proof = [
       margin: 0;
       color: #8f9bb8;
       font-size: 12px;
+    }
+    #support .send {
+      margin: 6px 0 14px;
+    }
+    #support .fine + .fine {
+      margin-top: 6px;
     }
     @media (max-width: 640px) {
       .panel {

@@ -51,6 +51,12 @@ export const LINKS = {
   email: 'mailto:exnulla.huson@gmail.com',
 } as const;
 
+// Support ExNulla (the Invest page): the address of Stripe's own payment page, where a person types an amount.
+// Empty = the Support panel and its button are not on the page at all. Only a LIVE Stripe link goes here, never a
+// test one; PUBLIC_SUPPORT_LINK is for looking at the page on a builder's own machine.
+const SUPPORT_LIVE = '';
+export const SUPPORT_LINK: string = import.meta.env.PUBLIC_SUPPORT_LINK || SUPPORT_LIVE;
+
 export const FEATURED = {
   project: <ProjectCard>{
     title: 'ExNulla Site: Digital CV + Interactive Lab',
