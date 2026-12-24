@@ -623,5 +623,11 @@ export const STACK_PLANS = [
   { key: 'keel', name: 'Keel', opens: ['Keel'], month: 5, year: 50 },
   { key: 'helm', name: 'Helm', opens: ['Helm'], month: 5, year: 50 },
   { key: 'arch_keel', name: 'Arch and Keel', opens: ['Arch', 'Keel'], month: 10, year: 100 },
-  { key: 'arch_keel_helm', name: 'Arch, Keel and Helm', opens: ['Arch', 'Keel', 'Helm'], month: 12, year: 120 },
+  {
+    key: 'arch_keel_helm',
+    name: 'Arch, Keel and Helm',
+    opens: ['Arch', 'Keel', 'Helm'],
+    month: 12,
+    year: 120,
+  },
 ] as const;
