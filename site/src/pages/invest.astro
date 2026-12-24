@@ -124,8 +124,7 @@ const proof = [
       path to commercialization through direct deployment, licensing or strategic acquisition.
     </p>
     <div class="go">
-      <a class="pill lead" href="#talk">Discuss Investment Opportunities</a>
-      <a class="pill" href="#portfolio">See the portfolio</a>
+      <button class="pill lead" type="button" data-talk>Discuss Investment Opportunities</button>
     </div>
   </section>
 
@@ -206,7 +205,12 @@ const proof = [
     </div>
   </section>
 
-  <section class="panel talk" id="talk" aria-labelledby="tTitle">
+  <div class="go end">
+    <button class="pill lead" type="button" data-talk>Discuss Investment Opportunities</button>
+  </div>
+
+  <dialog class="panel talk" id="talk" aria-labelledby="tTitle">
+    <button class="shut" type="button" id="tShut" aria-label="Close">Close</button>
     <p class="k">Investment Opportunities</p>
     <h2 id="tTitle">Start a conversation.</h2>
     <p>
@@ -229,11 +233,11 @@ const proof = [
       </div>
       <p class="msg" id="iMsg" role="status" aria-live="polite"></p>
       <p class="send">
-        <button class="pill lead" id="iGo">Discuss Investment Opportunities</button>
+        <button class="pill lead" id="iGo">Send</button>
       </p>
       <p class="fine">Your email is used only to reply.</p>
     </form>
-  </section>
+  </dialog>
 
   <script>
     import { startSky } from '../scripts/sky.js';
@@ -253,6 +257,20 @@ const proof = [
       document.documentElement.classList.add('gl');
       document.addEventListener('visibilitychange', () => !document.hidden && wake());
     }
+
+    // The conversation form is a card: its button opens it, here and at the end of the page (owner 12-24: "either a
+    // button card or on page"). A link to /invest/#talk opens it too.
+    const card = document.getElementById('talk');
+    const openCard = () => {
+      if (!card.open) card.showModal();
+      document.getElementById('iEmail').focus();
+    };
+    for (const b of document.querySelectorAll('[data-talk]')) b.addEventListener('click', openCard);
+    document.getElementById('tShut').addEventListener('click', () => card.close());
+    card.addEventListener('click', (e) => e.target === card && card.close());
+    const byAddress = () => location.hash === '#talk' && openCard();
+    addEventListener('hashchange', byAddress);
+    byAddress();
 
     // Notes for James go to the sign-up relay on exnulla.com, the same one the landing uses.
     const form = document.getElementById('investForm');
@@ -379,6 +397,40 @@ const proof = [
     }
     .go.left {
       justify-content: flex-start;
+    }
+    .go.end {
+      margin: 30px 0 22px;
+    }
+    dialog.talk {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(92vw, 580px);
+      max-height: 92dvh;
+      overflow: auto;
+      color: inherit;
+      background: rgba(6, 10, 22, 0.97);
+      overscroll-behavior: contain;
+    }
+    dialog.talk::backdrop {
+      background: rgba(2, 4, 12, 0.72);
+    }
+    .shut {
+      float: right;
+      font: inherit;
+      font-size: 13px;
+      color: #c3cbe0;
+      background: none;
+      border: 1px solid rgba(200, 215, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+    }
+    .shut:hover,
+    .shut:focus-visible {
+      border-color: #a2e9cf;
+      color: #fff;
+      outline: none;
     }
     .pill {
       display: inline-block;
