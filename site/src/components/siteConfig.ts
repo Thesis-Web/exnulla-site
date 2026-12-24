@@ -606,3 +606,22 @@ export const BASE_LAB_TILES: LabTile[] = [
 ];
 
 export const LAB_TILES: LabTile[] = [...BASE_LAB_TILES];
+
+// The stack products and their plans (the Products page). OWNER WORDS 2026-12-24: Arch, Keel, Helm $5 a month or
+// $50 a year each; Arch and Keel $10 / $100; Arch, Keel and Helm $12 / $120; the full stack with Cortex $20 / $200
+// when Cortex is for sale; the founding price holds 10 years; beta testing is free; Pulse is a service with its own
+// price list and is in no stack plan. No price goes on a public page unless he gave it. The money itself lives in
+// Stripe; the account page (/account/) reads it from there, so a change of price is made in both places.
+export const ACCOUNT_HREF = '/account/';
+export const STACK_PRODUCTS = [
+  { key: 'arch', name: 'Arch', what: 'Specification Engineering Platform', href: '/arch/' },
+  { key: 'keel', name: 'Keel', what: 'Agentic Software Development Platform', href: '/keel/' },
+  { key: 'helm', name: 'Helm', what: 'AI Command Center & Cost Intelligence', href: '/helm/' },
+] as const;
+export const STACK_PLANS = [
+  { key: 'arch', name: 'Arch', opens: ['Arch'], month: 5, year: 50 },
+  { key: 'keel', name: 'Keel', opens: ['Keel'], month: 5, year: 50 },
+  { key: 'helm', name: 'Helm', opens: ['Helm'], month: 5, year: 50 },
+  { key: 'arch_keel', name: 'Arch and Keel', opens: ['Arch', 'Keel'], month: 10, year: 100 },
+  { key: 'arch_keel_helm', name: 'Arch, Keel and Helm', opens: ['Arch', 'Keel', 'Helm'], month: 12, year: 120 },
+] as const;

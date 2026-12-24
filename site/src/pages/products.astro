@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ACCOUNT_HREF, STACK_PRODUCTS, STACK_PLANS } from '../components/siteConfig';
+
+const singles = STACK_PLANS.filter((p) => p.opens.length === 1);
+const bundles = STACK_PLANS.filter((p) => p.opens.length > 1);
+const what = (key: string) => STACK_PRODUCTS.find((p) => p.key === key)?.what ?? '';
+const page = (key: string) => STACK_PRODUCTS.find((p) => p.key === key)?.href ?? '';
+const saves = (p: (typeof STACK_PLANS)[number]) => p.opens.length * 5 - p.month;
+---
+
+<BaseLayout
+  title="Products — ExNulla"
+  description="ExNulla products and plans: Arch, Keel and Helm, alone or together, by the month or by the year."
+  active="products"
+>
+  <div class="kicker">Products</div>
+  <h1 class="h1">The ExNulla stack</h1>
+  <p class="sub">
+    Three tools that work alone and work together. Take one, or take them as a stack. Beta testing is
+    free.
+  </p>
+
+  <div class="every" role="group" aria-label="How you pay">
+    <button type="button" class="on" data-every="month" aria-pressed="true">By the month</button>
+    <button type="button" data-every="year" aria-pressed="false">By the year</button>
+  </div>
+
+  <h2 class="row">One product</h2>
+  <section class="grid grid-3">
+    {
+      singles.map((p) => (
+        <div class="card plan">
+          <h2>{p.name}</h2>
+          <p class="small">{what(p.key)}</p>
+          <p class="price">
+            <span data-show="month">
+              <b>${p.month}</b> a month
+            </span>
+            <span data-show="year" hidden>
+              <b>${p.year}</b> a year
+            </span>
+          </p>
+          <div class="action-group">
+            <a class="btn primary" href={ACCOUNT_HREF}>
+              Subscribe
+            </a>
+            <a class="btn ghost" href={page(p.key)}>
+              Open {p.name}
+            </a>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <h2 class="row">Together</h2>
+  <section class="grid grid-3">
+    {
+      bundles.map((p) => (
+        <div class="card plan">
+          <h2>{p.name}</h2>
+          <div class="pillrow">
+            {p.opens.map((o) => (
+              <span class="pill">{o}</span>
+            ))}
+          </div>
+          <p class="price">
+            <span data-show="month">
+              <b>${p.month}</b> a month
+            </span>
+            <span data-show="year" hidden>
+              <b>${p.year}</b> a year
+            </span>
+          </p>
+          {saves(p) > 0 && (
+            <p class="small">
+              <span data-show="month">${saves(p)} a month</span>
+              <span data-show="year" hidden>
+                ${p.opens.length * 50 - p.year} a year
+              </span>{' '}
+              less than the {p.opens.length} taken one by one.
+            </p>
+          )}
+          <div class="action-group">
+            <a class="btn primary" href={ACCOUNT_HREF}>
+              Subscribe
+            </a>
+          </div>
+        </div>
+      ))
+    }
+    <div class="card plan soon">
+      <h2>The full stack with Cortex</h2>
+      <div class="pillrow">
+        <span class="pill">Arch</span>
+        <span class="pill">Keel</span>
+        <span class="pill">Helm</span>
+        <span class="pill">Cortex</span>
+      </div>
+      <p class="price">
+        <span data-show="month">
+          <b>$20</b> a month
+        </span>
+        <span data-show="year" hidden>
+          <b>$200</b> a year
+        </span>
+      </p>
+      <p class="small">Coming. It opens when Cortex is for sale.</p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>How it works</h2>
+      <ul class="list">
+        <li>These are founding prices. The founding price holds for 10 years.</li>
+        <li>Beta testing is free. A plan is not needed while you are a beta tester.</li>
+        <li>
+          You subscribe, change plan and cancel from <a href={ACCOUNT_HREF}>your account page</a>. Sign
+          in first on the <a href="/">front page</a>.
+        </li>
+        <li>
+          Moving up to a bigger plan costs only the difference for the time left. Moving down takes
+          effect at the end of the time already paid for.
+        </li>
+      </ul>
+    </div>
+    <div class="card" id="cancelling">
+      <h2>Cancelling</h2>
+      <p class="small">
+        ExNulla plans are paid up front, by the month or by the year. You can cancel at any time from
+        your account page. A cancelled plan stays open to the end of the month or year already paid
+        for, then ends and does not renew. Payments are final; ExNulla does not give refunds.
+      </p>
+      <h2 style="margin-top:14px">Who sells it</h2>
+      <p class="small">
+        Subscriptions are sold through Link, a Stripe company, which is the seller, collects any sales
+        tax or VAT, and handles payment questions under its own terms. ExNulla is operated by Lake
+        Area LLC. Questions: <a href="/contact">Contact</a>.
+      </p>
+    </div>
+  </section>
+
+  <style>
+    .row {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 30px 0 12px;
+    }
+    .every {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .every button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .every button.on {
+      background: var(--fg);
+      color: var(--bg);
+    }
+    .plan {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .plan p {
+      margin: 0;
+    }
+    .price {
+      margin: 12px 0 6px !important;
+      color: var(--muted);
+    }
+    .price b {
+      font-size: 34px;
+      color: var(--fg);
+      margin-right: 4px;
+    }
+    .soon {
+      border-style: dashed;
+    }
+    @media (min-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.every button');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const every = b.dataset.every;
+        buttons.forEach((x) => {
+          x.classList.toggle('on', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        document
+          .querySelectorAll<HTMLElement>('[data-show]')
+          .forEach((el) => (el.hidden = el.dataset.show !== every));
+      }),
+    );
+  </script>
+</BaseLayout>

@@ -1,9 +1,10 @@
 ---
-import { LINKS } from './siteConfig';
+import { LINKS, ACCOUNT_HREF } from './siteConfig';
 type Props = { active?: string };
 const { active = '' } = Astro.props;
 
 const nav = [
+  { href: '/products', label: 'Products', key: 'products' },
   { href: '/projects', label: 'Projects', key: 'projects' },
   { href: '/lab', label: 'Lab', key: 'lab' },
   { href: '/engineering', label: 'Engineering', key: 'engineering' },
@@ -32,6 +33,7 @@ const nav = [
     </nav>
 
     <div class="cta">
+      <a class="btn ghost" href={ACCOUNT_HREF}>Account</a>
       <a class="btn ghost" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       <a class="btn primary" href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
     </div>
@@ -85,7 +87,7 @@ const nav = [
 
   .nav {
     display: flex;
-    gap: 12px;
+    gap: 4px;
     flex-wrap: wrap;
   }
   .item {
@@ -93,6 +95,8 @@ const nav = [
     color: var(--muted);
     padding: 6px 8px;
     border-radius: 10px;
+    font-size: 15px;
+    white-space: nowrap;
   }
   .item:hover {
     color: var(--fg);
@@ -105,7 +109,7 @@ const nav = [
   }
   .cta {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
   .btn {
     text-decoration: none;
