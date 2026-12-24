@@ -176,10 +176,19 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       {
         heading: 'Worked example: Hello World!',
         body: [
-          'The public example stack is a small job: print Hello World! once, with no newline. A build that emits a thirteenth byte and a builder that then relaxes the comparison leave a passing test and a wrong build.',
-          'One path through that stack, in reviewer order: Spec line E3.4 (compare each output byte for byte, including length) pins to Blueprint line B2.28 (the expected sequence is 12 bytes), which pins to Outline line R1.26 (the exact 12-character sequence, with no additional characters), which pins to Prose line L9, the owner’s own sentence.',
+          'Every new account starts with a copy of one demo stack, Malbolge Test. The job is small and exact: one program, written in Malbolge, that prints Hello World! as twelve bytes, with no newline and no other byte. The whole stack is thirty lines: eight of Prose, eight of Outline, six of Blueprint and eight of Spec.',
+          'A build that emits a thirteenth byte, and a builder that then trims the output before comparing it, leave a passing test and a wrong build.',
+          'One path through that stack, in reviewer order: Spec line E3.1 (the output must be those twelve bytes; do not trim, add a newline or read as lines) pins to Blueprint line B1.4 (how the run is made, with the output captured as bytes), which pins to Outline line R1.2 (exactly the twelve bytes of Hello World!), which pins to Prose line L2, the owner’s own sentence.',
           'Followed upward, the answer to “who said the extra character was okay?” is nobody. The decision is to keep the test and fix the output.',
           'The failure is staged to show the method. It is not a measured result or an account of any model’s behaviour.',
+        ],
+      },
+      {
+        heading: 'From the spec to the work',
+        body: [
+          'A builder pins the work back to the spec: these lines of this file, at this commit, are what satisfies that spec line. The pin is a record of the builder’s claim, for the judge to check.',
+          'When that file changes later, the pin shows as changed and the line’s verdict goes stale, so the line is judged again.',
+          'Arch holds a repository as pointers: each file’s path, its commit and the id git gives its content. It keeps no copy of the files. A file is opened where it lives, when someone asks for it.',
         ],
       },
       {
@@ -189,6 +198,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
           'The server holds each stack, checks the login on every request, and enforces the level there. A builder login is never sent an expected output and cannot write outside the files it was given. Taking a login’s access away works on its next request.',
           'Levels are a table kept per stack: owner, arch, judge, audit and builder by default. The owner can change a level or add one. Nothing is blocked, but each consequence is spelled out before the change is saved, and the change is a revision that can be restored.',
           'People and LLM seats each get their own login. The settings that define the levels are refused to any login marked as an LLM or agent.',
+          'Each level works by a handler: a plain text that says how to reach the stack, what to read, what to write and what never to do. A handler is words. What a login may do is its level, and the server enforces that whatever a handler says.',
         ],
       },
       {
@@ -197,6 +207,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
           'Every spec line has a verdict: pass, progress, fail, or refused. The server stamps who gave it, at which level, against which revision, and when.',
           'If the line, its pins or its expected output change after a verdict, the verdict shows stale and the line is judged again.',
           'Provenance entries record what was tried and why. They are only ever added and are numbered on their line. The judge and the auditor write them but are never sent them, so the record cannot become a channel between the two.',
+          'Any line can carry rulings (what was decided there, and why) and friction reports (what slowed or stopped the build there), written by the architect or the owner. Each has a status, and a current ruling binds the builder like the line itself.',
           'The owner can ratify a section. Its lines are then locked until the owner unratifies them.',
         ],
       },
@@ -211,6 +222,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
         heading: 'Status',
         body: [
           'ExNulla uses Arch for its own work.',
+          'Arch stands alone, and two other tools plug into it: Keel, which runs a team of agents from a stack, and Helm, the command center over both. Both are in live beta.',
           'Access is a beta by request, granted individually. No price or date is announced.',
         ],
       },
