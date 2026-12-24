@@ -1,6 +1,11 @@
 # ExNulla — James Huson
 
-> James Huson is an Applied AI Systems Engineer based in Texas. ExNulla is his engineering portfolio, with project summaries, product films, a CV, and sandboxed demos.
+> ExNulla is a technology research and development company, founded and run by James Huson in Texas and operated by Lake Area LLC. It sells three software products, Arch, Keel and Helm, and publishes its research, project summaries, product films, a CV, and sandboxed demos.
+
+## Products
+
+- [Products and pricing](https://www.exnulla.com/products/): Arch (specification engineering platform), Keel (agentic software development platform) and Helm (AI command center and cost intelligence). Each is $5 a month or $50 a year; Arch and Keel together $10 or $100; all three $12 or $120. Beta testing is free. Subscriptions are paid up front, can be cancelled at any time, and run to the end of the paid period with no refund.
+- [Invest](https://www.exnulla.com/invest/): What ExNulla builds, the portfolio of products and research, and how to talk to the founder.
 
 ## Research projects
 

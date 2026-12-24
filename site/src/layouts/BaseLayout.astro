@@ -13,7 +13,7 @@ type Props = {
 };
 const {
   title,
-  description = 'Digital CV + Interactive Lab',
+  description = 'ExNulla builds AI engineering tools: Arch for specification engineering, Keel for agentic software development, and Helm for AI command and cost intelligence.',
   active = '',
   noindex = false,
   image = '/assets/og-card.jpg',
@@ -42,7 +42,8 @@ const personLd = {
   },
   worksFor: {
     '@type': 'Organization',
-    name: 'ExNulla / Thesis-Web',
+    '@id': 'https://www.exnulla.com/#organization',
+    name: 'ExNulla',
     url: 'https://www.exnulla.com',
   },
   sameAs: [
@@ -80,6 +81,31 @@ const personLd = {
     'Agent Infrastructure',
   ],
 };
+
+// The company, beside the person: search engines and Stripe's own site check read who sells what here.
+// Its words are the Invest page's; the legal name is the owner's of 2026-12-24 (Lake Area LLC, trading as ExNulla).
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://www.exnulla.com/#organization',
+  name: 'ExNulla',
+  legalName: 'Lake Area LLC',
+  url: 'https://www.exnulla.com',
+  logo: new URL('/assets/apple-touch-icon.png', Astro.site).toString(),
+  description:
+    'ExNulla is a technology research and development company focused on solving complex problems in artificial intelligence, software engineering, automation and machine cognition. Its products are Arch, Keel and Helm.',
+  founder: { '@id': 'https://www.exnulla.com/#james-huson' },
+  address: { '@type': 'PostalAddress', addressRegion: 'TX', addressCountry: 'US' },
+  sameAs: [LINKS.linkedin, LINKS.github, LINKS.x, LINKS.youtube],
+};
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://www.exnulla.com/#website',
+  name: 'ExNulla',
+  url: 'https://www.exnulla.com',
+  publisher: { '@id': 'https://www.exnulla.com/#organization' },
+};
 ---
 
 <!doctype html>
@@ -96,7 +122,7 @@ const personLd = {
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="James Huson — Applied AI Systems Engineer" />
+    <meta property="og:site_name" content="ExNulla" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -109,6 +135,9 @@ const personLd = {
     <meta name="twitter:site" content="@ExNulla" />
 
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />}
+    <slot name="head" />
 
     <style is:global>
       :root {

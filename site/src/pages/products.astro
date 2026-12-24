@@ -7,13 +7,46 @@ const bundles = STACK_PLANS.filter((p) => p.opens.length > 1);
 const what = (key: string) => STACK_PRODUCTS.find((p) => p.key === key)?.what ?? '';
 const page = (key: string) => STACK_PRODUCTS.find((p) => p.key === key)?.href ?? '';
 const saves = (p: (typeof STACK_PLANS)[number]) => p.opens.length * 5 - p.month;
+const buy = (key: string, every: 'month' | 'year') => `${ACCOUNT_HREF}?plan=${key}&every=${every}`;
+
+// What is sold and for how much, in the form search engines read (schema.org). The same list as the cards.
+const offer = (name: string, price: number, key: string, every: 'month' | 'year') => ({
+  '@type': 'Offer',
+  name: `${name}, by the ${every}`,
+  price: price.toFixed(2),
+  priceCurrency: 'USD',
+  availability: 'https://schema.org/InStock',
+  url: new URL(buy(key, every), Astro.site).toString(),
+  seller: { '@id': 'https://www.exnulla.com/#organization' },
+});
+const productsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'ExNulla products and plans',
+  itemListElement: STACK_PLANS.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'SoftwareApplication',
+      name: `ExNulla ${p.name}`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      description:
+        p.opens.length === 1 ? what(p.key) : `${p.opens.join(', ')} together, on one subscription.`,
+      url: new URL(page(p.key) || '/products/', Astro.site).toString(),
+      brand: { '@id': 'https://www.exnulla.com/#organization' },
+      offers: [offer(p.name, p.month, p.key, 'month'), offer(p.name, p.year, p.key, 'year')],
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Products — ExNulla"
-  description="ExNulla products and plans: Arch, Keel and Helm, alone or together, by the month or by the year."
+  title="ExNulla Products and Pricing: Arch, Keel and Helm"
+  description="Arch for specification engineering, Keel for agentic software development, Helm for AI command and cost intelligence. From $5 a month or $50 a year each, or all three for $12 a month. Beta testing is free."
   active="products"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productsLd)} />
   <div class="kicker">Products</div>
   <h1 class="h1">The ExNulla stack</h1>
   <p class="sub">
@@ -42,7 +75,7 @@ const saves = (p: (typeof STACK_PLANS)[number]) => p.opens.length * 5 - p.month;
             </span>
           </p>
           <div class="action-group">
-            <a class="btn primary" href={ACCOUNT_HREF}>
+            <a class="btn primary" href={buy(p.key, 'month')} data-plan={p.key}>
               Subscribe
             </a>
             <a class="btn ghost" href={page(p.key)}>
@@ -83,7 +116,7 @@ const saves = (p: (typeof STACK_PLANS)[number]) => p.opens.length * 5 - p.month;
             </p>
           )}
           <div class="action-group">
-            <a class="btn primary" href={ACCOUNT_HREF}>
+            <a class="btn primary" href={buy(p.key, 'month')} data-plan={p.key}>
               Subscribe
             </a>
           </div>
@@ -214,6 +247,9 @@ const saves = (p: (typeof STACK_PLANS)[number]) => p.opens.length * 5 - p.month;
         document
           .querySelectorAll<HTMLElement>('[data-show]')
           .forEach((el) => (el.hidden = el.dataset.show !== every));
+        document
+          .querySelectorAll<HTMLAnchorElement>('a[data-plan]')
+          .forEach((a) => (a.href = `/account/?plan=${a.dataset.plan}&every=${every}`));
       }),
     );
   </script>
