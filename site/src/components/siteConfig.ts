@@ -54,7 +54,7 @@ export const LINKS = {
 // Support ExNulla (the Invest page): the address of Stripe's own payment page, where a person types an amount.
 // Empty = the Support panel and its button are not on the page at all. Only a LIVE Stripe link goes here, never a
 // test one; PUBLIC_SUPPORT_LINK is for looking at the page on a builder's own machine.
-const SUPPORT_LIVE = '';
+const SUPPORT_LIVE = 'https://buy.stripe.com/cNiaEX2O4ggqb2geOW3gk00';
 export const SUPPORT_LINK: string = import.meta.env.PUBLIC_SUPPORT_LINK || SUPPORT_LIVE;
 
 export const FEATURED = {
